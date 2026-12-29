@@ -1,0 +1,23 @@
+# Generated data and local database
+data/
+weather_analytics.db
+weather_analytics.db-journal
+weather_analytics.db-wal
+weather_analytics.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db

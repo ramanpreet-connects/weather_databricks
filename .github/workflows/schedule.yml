@@ -1,11 +1,34 @@
 name: Weather Pipeline Schedule
+
 on:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
+
 jobs:
-  scheduled-placeholder:
+  run-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: echo "Scheduled pipeline scaffold. Full script/Snowflake deployment is the automation phase."
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install pipeline dependencies
+        run: pip install requests pandas
+
+      - name: Run weather analytics pipeline
+        run: python pipeline.py
+
+      - name: Upload processed datasets and SQLite DB
+        uses: actions/upload-artifact@v4
+        with:
+          name: weather-analytics-output
+          path: |
+            weather_analytics.db
+            data/processed/
+          retention-days: 14
